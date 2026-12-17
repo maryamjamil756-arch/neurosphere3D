@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroSphere 3D | Interactive AI Laboratory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="ambientParticles" class="ambient-particles" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">N<span>✦</span></div><div><b>NeuroSphere</b><small>3D AI LABORATORY</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview">◈ <span>Overview</span></a>
+        <a class="nav-link" href="#neuron">◎ <span>3D Neural Universe</span></a>
+        <a class="nav-link" href="#playground">⌘ <span>Neuron Playground</span></a>
+        <a class="nav-link" href="#activation">⌁ <span>Activation Lab</span></a>
+        <a class="nav-link" href="#search">⌕ <span>Search & Logic</span></a>
+        <a class="nav-link" href="#training">↗ <span>Learning & Evaluation</span></a>
+        <a class="nav-link" href="#reasoning">⌘ <span>Expert System</span></a>
+        <a class="nav-link" href="#route">⌁ <span>Route Planner</span></a>
+        <a class="nav-link" href="#knowledge">▤ <span>AI Knowledge Hub</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Interactive labs ready</span><small>CS 205 · Artificial Intelligence</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="crumb">AI LABORATORY <span>/</span> <b>WORKSPACE</b></div><div class="top-right"><span class="live-pill"><i></i> LIVE SIMULATION</span><div class="avatar">MJ</div></div></header>
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> EXPLORE · EXPERIMENT · UNDERSTAND</div>
+          <h1>Explore the<br><em>intelligence</em> within.</h1>
+          <p>An interactive 3D journey into artificial neural networks. Explore how artificial neurons process information, learn patterns, and make predictions.</p>
+          <div class="hero-actions"><a class="primary-btn" href="#neuron">Explore 3D Lab <span>↗</span></a><a class="text-btn" href="#knowledge">Explore AI concepts →</a></div>
+          <div class="hero-stats"><div><b>08</b><span>Learning modules</span></div><div><b>3D</b><span>Neural visualization</span></div><div><b>12</b><span>Rubric areas addressed</span></div></div>
+        </div>
+        <div class="hero-visual"><div class="orb-glow"></div><div id="hero3d" class="three-box"></div><div class="orbit-label label-a">INPUT LAYER</div><div class="orbit-label label-b">HIDDEN LAYER</div><div class="orbit-label label-c">OUTPUT</div><div class="visual-caption"><span class="pulse"></span> NEURAL NETWORK SIMULATION <b>01 / 06</b></div></div>
+      </section>
+
+      <section class="section" id="neuron">
+        <div class="section-heading"><div><div class="eyebrow">01 — VISUAL EXPLORATION</div><h2>Neural Universe <span class="tag">3D INTERACTIVE</span></h2><p>Rotate the network, zoom in, and follow the flow of signals between artificial neurons.</p></div><div class="hint">Drag to rotate · Scroll to zoom</div></div>
+        <div class="network-panel"><div id="network3d" class="network-canvas"></div><div class="network-overlay"><div class="overlay-title">FEED-FORWARD NETWORK</div><div class="legend"><span><i class="c-input"></i> Input layer</span><span><i class="c-hidden"></i> Hidden layer</span><span><i class="c-output"></i> Output layer</span><span><i class="c-line"></i> Connections</span></div><button class="outline-btn" id="signalBtn">▶ Animate signal flow</button></div><div class="network-footer"><span>MODEL: 3–4–2 ARCHITECTURE</span><span>NEURONS: 9</span><span>CONNECTIONS: 20</span><span class="online">● RENDERING ACTIVE</span></div></div>
+      </section>
+
+      <section class="section" id="playground">
+        <div class="section-heading"><div><div class="eyebrow">02 — MATHEMATICAL FOUNDATIONS</div><h2>Neuron Playground</h2><p>Adjust inputs, weights, and bias to see how a single artificial neuron calculates its output.</p></div></div>
+        <div class="two-grid">
+          <div class="panel controls-panel"><div class="panel-top"><b>NEURON PARAMETERS</b><span class="mini-tag">EDIT VALUES</span></div>
+            <div class="slider-row"><label>Input x₁ <output id="x1Val">0.80</output></label><input id="x1" type="range" min="-1" max="1" step=".05" value=".8"></div>
+            <div class="slider-row"><label>Input x₂ <output id="x2Val">0.40</output></label><input id="x2" type="range" min="-1" max="1" step=".05" value=".4"></div>
+            <div class="slider-row"><label>Weight w₁ <output id="w1Val">0.60</output></label><input id="w1" type="range" min="-2" max="2" step=".05" value=".6"></div>
+            <div class="slider-row"><label>Weight w₂ <output id="w2Val">0.90</output></label><input id="w2" type="range" min="-2" max="2" step=".05" value=".9"></div>
+            <div class="slider-row"><label>Bias b <output id="biasVal">0.10</output></label><input id="bias" type="range" min="-2" max="2" step=".05" value=".1"></div>
+            <div class="formula-note">Change any slider. The weighted sum and neuron output update instantly.</div>
+          </div>
+          <div class="panel result-panel"><div class="panel-top"><b>LIVE COMPUTATION</b><span class="live-pill"><i></i> CALCULATING</span></div>
+            <div class="equation">z = (x₁ × w₁) + (x₂ × w₂) + b</div><div class="calculation" id="calculation">z = (0.80 × 0.60) + (0.40 × 0.90) + 0.10</div>
+            <div class="result-number"><small>WEIGHTED SUM (z)</small><strong id="zResult">0.94</strong></div>
+            <div class="output-strip"><div><small>ACTIVATION (SIGMOID)</small><b id="neuronOutput">0.719</b></div><div class="output-meter"><span id="outputMeter"></span></div></div>
+            <div class="formula-note">A neuron combines inputs using weights, adds a bias, and passes the result through an activation function.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="activation">
+        <div class="section-heading"><div><div class="eyebrow">03 — ACTIVATION FUNCTIONS</div><h2>Activation Lab</h2><p>Compare how common activation functions transform the same input value.</p></div></div>
+        <div class="panel activation-panel"><div class="activation-controls"><label for="actInput">Test input (z)</label><input id="actInput" type="range" min="-5" max="5" step=".1" value="1.5"><output id="actInputVal">1.5</output></div>
+          <div class="activation-cards">
+            <div class="act-card"><div class="act-name">SIGMOID <span>0 to 1</span></div><div class="act-value" id="sigVal">0.818</div><div class="mini-graph"><svg viewBox="0 0 240 72"><path class="axis" d="M8 60H232 M120 6V66"/><path class="curve sigmoid" d="M8 59 C48 59 65 56 85 45 S110 20 120 18 S145 8 232 8"/></svg></div><p>Squashes values into a range between 0 and 1. Often used for probability outputs.</p></div>
+            <div class="act-card"><div class="act-name">RELU <span>0 to ∞</span></div><div class="act-value" id="reluVal">1.500</div><div class="mini-graph"><svg viewBox="0 0 240 72"><path class="axis" d="M8 60H232 M120 6V66"/><path class="curve relu" d="M8 60H120 L232 8"/></svg></div><p>Returns zero for negative inputs and the input itself for positive values.</p></div>
+            <div class="act-card"><div class="act-name">TANH <span>-1 to 1</span></div><div class="act-value" id="tanhVal">0.905</div><div class="mini-graph"><svg viewBox="0 0 240 72"><path class="axis" d="M8 36H232 M120 6V66"/><path class="curve tanh" d="M8 10 C45 10 70 13 90 25 S110 36 120 36 S145 57 165 59 S205 62 232 62"/></svg></div><p>Maps inputs to a range between -1 and 1, centered around zero.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="search">
+        <div class="section-heading"><div><div class="eyebrow">04 — SEARCH & REASONING</div><h2>Search & Logic Lab</h2><p>Run graph traversal algorithms and test logical statements using truth tables.</p></div></div>
+        <div class="two-grid">
+          <div class="panel"><div class="panel-top"><b>GRAPH SEARCH SIMULATOR</b><span class="mini-tag">BFS / DFS</span></div><div class="graph-area"><svg id="searchGraph" viewBox="0 0 420 190"><g class="edges"><path d="M210 28L90 88 M210 28L330 88 M90 88L45 155 M90 88L150 155 M330 88L270 155 M330 88L375 155"/></g><g id="graphNodes"><circle cx="210" cy="28" r="17" data-node="A"/><circle cx="90" cy="88" r="17" data-node="B"/><circle cx="330" cy="88" r="17" data-node="C"/><circle cx="45" cy="155" r="17" data-node="D"/><circle cx="150" cy="155" r="17" data-node="E"/><circle cx="270" cy="155" r="17" data-node="F"/><circle cx="375" cy="155" r="17" data-node="G"/></g><g class="node-labels"><text x="210" y="33">A</text><text x="90" y="93">B</text><text x="330" y="93">C</text><text x="45" y="160">D</text><text x="150" y="160">E</text><text x="270" y="160">F</text><text x="375" y="160">G</text></g></svg></div><div class="search-actions"><select id="algorithm"><option value="bfs">Breadth-First Search (BFS)</option><option value="dfs">Depth-First Search (DFS)</option></select><button class="primary-btn small" id="runSearch">Run algorithm</button></div><div class="search-result"><small>VISIT ORDER</small><b id="visitOrder">A → B → C → D → E → F → G</b><p id="searchExplanation">BFS explores nodes level by level using a queue.</p></div></div>
+          <div class="panel"><div class="panel-top"><b>PROPOSITIONAL LOGIC</b><span class="mini-tag">TRUTH TABLE</span></div><div class="logic-controls"><label>Input P <select id="logicP"><option value="1">True</option><option value="0">False</option></select></label><label>Input Q <select id="logicQ"><option value="1">True</option><option value="0">False</option></select></label></div><div class="truth-table"><div><span>P</span><span>Q</span><span>P AND Q</span><span>P OR Q</span><span>NOT P</span></div><div class="truth-values"><b id="pOut">T</b><b id="qOut">T</b><b id="andOut">T</b><b id="orOut">T</b><b id="notOut">F</b></div></div><p class="logic-explain" id="logicExplain">AND is true only when both propositions are true.</p><div class="formula-note">Logic supports knowledge representation and rule-based reasoning in AI systems.</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="training">
+        <div class="section-heading"><div><div class="eyebrow">05 — IMPLEMENTATION & EVALUATION</div><h2>Learning & Evaluation</h2><p>Train a simple perceptron on a real logical dataset and inspect its measured performance.</p></div></div>
+        <div class="two-grid">
+          <div class="panel training-panel"><div class="panel-top"><b>PERCEPTRON TRAINER</b><span class="mini-tag">SUPERVISED LEARNING</span></div><label class="field-label">Training dataset</label><select id="dataset"><option value="AND">AND gate</option><option value="OR">OR gate</option></select><button class="primary-btn small full" id="trainBtn">Train perceptron</button><div class="training-status" id="trainingStatus">Ready to train. Select a dataset and start learning.</div><div class="metric-grid"><div><small>EPOCHS</small><b id="epochs">—</b></div><div><small>ACCURACY</small><b id="accuracy">—</b></div><div><small>FINAL ERRORS</small><b id="errors">—</b></div></div><div class="weights-line" id="weightsLine">Weights: — · Bias: —</div></div>
+          <div class="panel"><div class="panel-top"><b>MODEL PREDICTIONS</b><span class="mini-tag">AFTER TRAINING</span></div><table class="prediction-table"><thead><tr><th>Input (x₁,x₂)</th><th>Target</th><th>Prediction</th><th>Result</th></tr></thead><tbody id="predictionRows"><tr><td colspan="4" class="empty-cell">Train the model to see its predictions.</td></tr></tbody></table><div class="evaluation-note"><b>How to interpret:</b> Accuracy = correct predictions ÷ total samples × 100. The table displays the model's actual predictions after training.</div></div>
+        </div>
+      </section>
+
+
+      <section class="section" id="reasoning">
+        <div class="section-heading"><div><div class="eyebrow">07 — KNOWLEDGE REPRESENTATION</div><h2>Rule-Based Expert System</h2><p>Explore how facts and IF–THEN rules produce an explainable recommendation.</p></div></div>
+        <div class="two-grid">
+          <div class="panel">
+            <div class="panel-top"><b>STUDENT LEARNING FACTS</b><span class="mini-tag">INPUT FACTS</span></div>
+            <div class="expert-controls">
+              <label>Topic confidence
+                <select id="confidence"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+              </label>
+              <label>Time available
+                <select id="studyTime"><option value="short">Under 30 minutes</option><option value="medium" selected>30–60 minutes</option><option value="long">More than 60 minutes</option></select>
+              </label>
+              <label>Assessment type
+                <select id="assessment"><option value="concept">Conceptual questions</option><option value="calculation">Numerical problems</option><option value="mixed" selected>Mixed assessment</option></select>
+              </label>
+            </div>
+            <button class="primary-btn small full" id="inferBtn">Run inference engine</button>
+          </div>
+          <div class="panel inference-result">
+            <div class="panel-top"><b>INFERENCE RESULT</b><span class="mini-tag">EXPLAINABLE AI</span></div>
+            <div class="inference-answer" id="inferenceAnswer">Practice a balanced set of concepts and examples.</div>
+            <p id="inferenceReason">The system will show which facts and rules led to its recommendation.</p>
+            <div class="rule-trace"><b>FIRED RULES</b><ol id="ruleTrace"><li>Default rule: use a balanced revision strategy.</li></ol></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="route">
+        <div class="section-heading"><div><div class="eyebrow">08 — SEARCH & OPTIMIZATION</div><h2>Intelligent Route Planner</h2><p>Find the lowest-cost route through a weighted graph using Dijkstra’s shortest-path algorithm.</p></div></div>
+        <div class="two-grid">
+          <div class="panel">
+            <div class="panel-top"><b>WEIGHTED CITY GRAPH</b><span class="mini-tag">SHORTEST PATH</span></div>
+            <div class="route-graph">
+              <svg viewBox="0 0 440 230" role="img" aria-label="Weighted graph with nodes A, B, C, D, E and F">
+                <g class="route-edges">
+                  <path data-edge="A-B" d="M55 55 L180 35"/><path data-edge="A-C" d="M55 55 L155 155"/>
+                  <path data-edge="B-C" d="M180 35 L155 155"/><path data-edge="B-D" d="M180 35 L335 65"/>
+                  <path data-edge="C-D" d="M155 155 L335 65"/><path data-edge="C-E" d="M155 155 L285 195"/>
+                  <path data-edge="D-E" d="M335 65 L285 195"/><path data-edge="D-F" d="M335 65 L405 165"/>
+                  <path data-edge="E-F" d="M285 195 L405 165"/>
+                </g>
+                <g class="route-weights">
+                  <text x="115" y="31">4</text><text x="88" y="111">2</text><text x="164" y="100">1</text>
+                  <text x="260" y="38">5</text><text x="250" y="116">8</text><text x="208" y="187">3</text>
+                  <text x="320" y="137">2</text><text x="382" y="108">6</text><text x="350" y="190">1</text>
+                </g>
+                <g class="route-nodes">
+                  <circle cx="55" cy="55" r="17" data-route-node="A"/><circle cx="180" cy="35" r="17" data-route-node="B"/>
+                  <circle cx="155" cy="155" r="17" data-route-node="C"/><circle cx="335" cy="65" r="17" data-route-node="D"/>
+                  <circle cx="285" cy="195" r="17" data-route-node="E"/><circle cx="405" cy="165" r="17" data-route-node="F"/>
+                </g>
+                <g class="route-labels"><text x="55" y="59">A</text><text x="180" y="39">B</text><text x="155" y="159">C</text><text x="335" y="69">D</text><text x="285" y="199">E</text><text x="405" y="169">F</text></g>
+              </svg>
+            </div>
+            <div class="route-controls">
+              <label>Start <select id="routeStart"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+              <label>Destination <select id="routeEnd"><option>F</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+              <button class="primary-btn small" id="findRoute">Find route</button>
+            </div>
+          </div>
+          <div class="panel route-result">
+            <div class="panel-top"><b>OPTIMAL ROUTE</b><span class="mini-tag">DIJKSTRA</span></div>
+            <div class="route-path" id="routePath">A → C → E → F</div>
+            <div class="route-cost"><small>TOTAL PATH COST</small><strong id="routeCost">6</strong></div>
+            <p id="routeExplanation">Dijkstra repeatedly selects the unvisited node with the smallest known distance.</p>
+            <div class="formula-note">Edge labels represent travel cost. The highlighted path is the lowest-cost route for the selected start and destination.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section knowledge-section" id="knowledge">
+        <div class="section-heading"><div><div class="eyebrow">06 — CONCEPTS & DOCUMENTATION</div><h2>AI Knowledge Hub</h2><p>Quick explanations, core formulas, applications, and viva-ready learning notes.</p></div></div>
+        <div class="knowledge-grid">
+          <article class="knowledge-card"><div class="k-icon">∑</div><h3>Artificial Neuron</h3><p>An artificial neuron receives inputs, multiplies them by weights, adds a bias, and applies an activation function.</p><code>z = Σ(xᵢwᵢ) + b</code></article>
+          <article class="knowledge-card"><div class="k-icon">⌁</div><h3>Neural Network</h3><p>A network of connected artificial neurons arranged in input, hidden, and output layers to learn patterns.</p><code>Input → Hidden → Output</code></article>
+          <article class="knowledge-card"><div class="k-icon">◇</div><h3>Knowledge & Logic</h3><p>Knowledge representation stores facts and relationships. Logical reasoning applies rules to infer conclusions.</p><code>IF P AND Q THEN R</code></article>
+          <article class="knowledge-card"><div class="k-icon">⌕</div><h3>Search Algorithms</h3><p>BFS explores a graph level by level. DFS explores one branch deeply before backtracking.</p><code>BFS: Queue · DFS: Stack</code></article>
+          <article class="knowledge-card"><div class="k-icon">↗</div><h3>Learning & Training</h3><p>A perceptron learns by adjusting weights based on the difference between target and predicted outputs.</p><code>w ← w + η(y − ŷ)x</code></article>
+          <article class="knowledge-card"><div class="k-icon">◎</div><h3>Evaluation & Applications</h3><p>Models are evaluated using measured performance. Neural networks are used in image, speech, and pattern recognition.</p><code>Accuracy = Correct / Total</code></article>
+        </div>
+        <div class="documentation panel"><div><div class="eyebrow">PROJECT DOCUMENTATION</div><h3>How this laboratory works</h3><p>This educational project demonstrates a feed-forward neural network visualization, a mathematical neuron calculator, activation functions, graph traversal, propositional logic, a trainable single-layer perceptron, an explainable rule-based expert system, and weighted shortest-path planning with Dijkstra’s algorithm. Training metrics and inference results are calculated in the browser. The 3D network is an explanatory visualization; the perceptron, inference engine, and route planner are working algorithm demonstrations.</p></div><div class="doc-facts"><span><b>TECHNOLOGY</b>HTML · CSS · JavaScript · Three.js</span><span><b>COURSE</b>CS 205 — Artificial Intelligence</span><span><b>LEARNING MODE</b>Interactive demonstrations</span></div></div>
+      </section>
+      <footer><span>NEUROSPHERE 3D</span><span>BUILT FOR LEARNING · CS 205 ARTIFICIAL INTELLIGENCE</span><a href="#overview">BACK TO TOP ↑</a></footer>
+    </main>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
